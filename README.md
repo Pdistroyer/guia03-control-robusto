@@ -44,6 +44,6 @@ Semillas fijas: Monte Carlo 2026, ruido de E5 = 1, validación RL 1000–1039, e
   libro, igual para todos; se desactiva en E1 y E2 (modelo lineal sin fricción).
 * Modelo nominal Mo = 0,0115 kg (minimiza max_ω ℓm).
 
-## Supuestos a revisar con el libro
-`preguntas_guia.py`: `T_LIBRO` y `W_CMI` reconstruyen el diseño CMI del ejemplo 7.5;
-reemplácelos por los valores de `ejem7_5.m` (pp. 354–368) antes de cerrar la PG1.
+## Diseño de referencia del libro
+`preguntas_guia.py` reproduce `ejem7_5.m` (Rojas-Moreno, 2001, pp. 365-367) con T = 0,05 s; con alfa = 0,955
+la curva de M coincide con la figura 7.5(b) del libro. La versión corregida evalúa z = exp(j w T).
