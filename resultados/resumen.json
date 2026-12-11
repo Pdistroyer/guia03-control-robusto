@@ -148,32 +148,33 @@
   "preguntas_guia": {
     "PG1_alfa_0.900": {
       "libro": {
-        "RS_max": 0.6029600760073512,
-        "RP_max": 0.9101043787313476,
-        "w_RPmax": 201.0
+        "RS_min_dB": 4.788652980464795,
+        "M_max": 2.408117356554814,
+        "M_max_dB": 7.633552957880499,
+        "w_Mmax": 2.0
       },
       "correcto": {
-        "RS_max": 0.6035402793975456,
-        "RP_max": 0.9101563730381477,
-        "w_RPmax": 6.311223703215145
+        "RS_min_dB": 4.652583202241381,
+        "M_max": 5.658063215450498,
+        "M_max_dB": 15.053355907198352,
+        "w_Mmax": 0.001
       }
     },
     "PG1_alfa_0.955": {
       "libro": {
-        "RS_max": 0.5852897184095457,
-        "RP_max": 0.9403171043688541,
-        "w_RPmax": 44.0
+        "RS_min_dB": 5.266493295795026,
+        "M_max": 1.0496366541184667,
+        "M_max_dB": 0.4207797638679741,
+        "w_Mmax": 2.0
       },
       "correcto": {
-        "RS_max": 0.5852875438814309,
-        "RP_max": 0.9942121743639636,
-        "w_RPmax": 0.025531996996863857
+        "RS_min_dB": 4.65258736841764,
+        "M_max": 11.86799704806948,
+        "M_max_dB": 21.487548592452377,
+        "w_Mmax": 0.001
       }
     },
-    "PG1_supuestos": {
-      "T_libro": 0.01,
-      "nota": "T y ponderación supuestos; reemplazar con ejem7_5.m"
-    },
+    "PG1_nota": "Reproduce ejem7_5.m (T = 0,05 s); con alfa = 0,955 coincide con la figura 7.5(b) del libro",
     "PG2_nominal_0.0000": {
       "lm_max": 0.680022349747526,
       "lm0": 0.585288924734203,

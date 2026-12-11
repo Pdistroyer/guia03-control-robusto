@@ -381,20 +381,27 @@ def preguntas():
     log("9. Preguntas guía")
     out = {}
     r1 = pg.pg1()
-    fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.6))
-    for a, res in r1.items():
-        c = COLOR["PID"] if a == 0.9 else COLOR["Hinf"]
-        ax[0].semilogx(res["correcto"]["w"], res["correcto"]["RP"], color=c, lw=1.3, label=r"$\alpha=%.3g$, $z=e^{j\omega T}$" % a)
-        ax[0].semilogx(np.maximum(res["libro"]["w"], 1e-2), res["libro"]["RP"], "o", ms=2.2, color=c, alpha=0.6,
+    fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.7))
+    for a, c in ((0.9, COLOR["PID"]), (0.955, COLOR["Hinf"])):
+        res = r1[a]
+        ax[0].semilogx(res["correcto"]["w"], res["correcto"]["M_dB"], color=c, lw=1.3,
+                       label=r"$\alpha=%.3g$, $z=e^{j\omega T}$" % a)
+        wl = res["libro"]["w"][1:]
+        ax[0].semilogx(wl, res["libro"]["M_dB"][1:], "o-", ms=2.5, lw=0.6, color=c, alpha=0.7,
                        label=r"$\alpha=%.3g$, $z=e^{jw}$ (programa)" % a)
-        out["PG1_alfa_%.3f" % a] = {k: dict(RS_max=float(res[k]["RS_max"]), RP_max=float(res[k]["RP_max"]),
-                                            w_RPmax=float(res[k]["w_RPmax"])) for k in ("libro", "correcto")}
-    om = r1[0.9]["omega_real"]
-    ax[1].plot(r1[0.9]["libro"]["w"], om, ".", ms=2, color=TEXTO)
-    ax[1].set_xlabel(r"$w$ del programa (rad/s)"); ax[1].set_ylabel(r"$\Omega=\angle z/T$ evaluada (rad/s)")
-    ax[0].axhline(1, color=TEXTO, ls="--", lw=0.8); ax[0].set_xlabel(r"$\omega$ (rad/s)"); ax[0].set_ylabel("condición RP (7.51)")
-    ax[0].legend(fontsize=6.5); ejes(ax[0]); ejes(ax[1]); fig.tight_layout(); guardar(fig, R("fig_PG1_frecuencias"))
-    out["PG1_supuestos"] = dict(T_libro=pg.T_LIBRO, nota="T y ponderación supuestos; reemplazar con ejem7_5.m")
+        out["PG1_alfa_%.3f" % a] = {k: dict(RS_min_dB=float(res[k]["RS_min_dB"]), M_max=float(res[k]["M_max"]),
+                                            M_max_dB=float(res[k]["M_max_dB"]), w_Mmax=float(res[k]["w_Mmax"]))
+                                    for k in ("libro", "correcto")}
+    ax[0].axhline(0, color=TEXTO, ls="--", lw=0.8); ax[0].set_xlim(1e-3, 70); ax[0].set_ylim(-20, 25)
+    ax[0].set_xlabel(r"$\omega$ (rad/s)"); ax[0].set_ylabel(r"$M(\omega)$ (dB), ec. 7.51"); ax[0].legend(fontsize=6.3)
+    wl = r1[0.9]["libro"]["w"]
+    ax[1].plot(wl, wl, color=GRIS, lw=0.8, ls="--", label=r"$\Omega=w$ (lo que se rotula)")
+    ax[1].plot(wl, r1[0.9]["omega_real"], ".", ms=3, color=TEXTO, label=r"$\Omega=|\angle e^{jw}|/T$ (lo que se evalúa)")
+    ax[1].set_xlabel(r"$w$ del programa (rad/s)"); ax[1].set_ylabel(r"frecuencia (rad/s)"); ax[1].legend(fontsize=6.5)
+    ejes(ax[0]); ejes(ax[1]); fig.tight_layout(); guardar(fig, R("fig_PG1_frecuencias"))
+    pd.DataFrame(r1["barrido_alfa"], columns=["alfa", "M_max_correcto"]).to_csv(R("tab_PG1_barrido_alfa.csv"),
+                                                                           index=False, float_format="%.3f")
+    out["PG1_nota"] = "Reproduce ejem7_5.m (T = 0,05 s); con alfa = 0,955 coincide con la figura 7.5(b) del libro"
     r2 = pg.pg2()
     fig, ax = plt.subplots(figsize=(6.0, 2.8))
     for (Mo0, v), c, ls in zip(r2.items(), COLOR.values(), LINEA.values()):
