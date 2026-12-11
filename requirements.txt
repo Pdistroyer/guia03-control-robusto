@@ -1,0 +1,12 @@
+numpy==2.5.3
+scipy==1.18.1
+control==0.10.2
+slycot==0.7.1
+cvxpy==1.9.4
+clarabel==0.11.1
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+torch==2.15.0
+matplotlib==3.11.2
+pandas==3.0.5
+pillow==13.0.0.post1

@@ -1,0 +1,7 @@
+discrepancia,magnitud,valor_1,valor_2,relacion_o_pct
+"Ro 0,01 -> 0,02 m","M(Mo=0,045)",0.0406432,0.0406486,0.0132864
+L = 4.64e-03 H (programas),polo R/L [rad/s]; error rel. en 10 y 50 rad/s,1590.52,0.00571552,0.031403
+L = 4.64e-02 H (tabla 3.2),polo R/L [rad/s]; error rel. en 10 y 50 rad/s,159.052,0.0583218,0.305754
+"Cc 0,15 -> 0,25 N m",tensión equivalente [V],0.121126,0.201876,66.6667
+"J = 0,007047 kg m2 (secc. 7.6.6)","M(Mo=0), M(Mo=0,045) [kg m2]",0.0135435,0.0406432,0.520325
+"Kp, ap con J en vez de M","Kp(M), Kp(J)",91.4375,175.732,1.92188

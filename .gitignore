@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+resultados/disenos.pkl
+resultados/rl/sac_s*.zip
