@@ -309,6 +309,22 @@ def montecarlo(n=200):
     fig.tight_layout(); guardar(fig, R("fig_E7_montecarlo"))
 
 
+def barrido_hinf():
+    """Tabla de exploración de W_P del capítulo V (mismo flujo que el diseño final)."""
+    log("5b. Barrido de W_P del H-inf")
+    from ctrl_hinf import PARAM, disenar, controlador
+    from evaluacion import E3, E5
+    filas = []
+    for M, wB in ((1.8, 1.5), (1.8, 1.8), (2.0, 1.8), (1.8, 2.0), (1.8, 3.0), (1.8, 6.0)):
+        d = disenar(dict(PARAM, M=M, wB=wB))
+        _, nom = rb.condiciones_hinf(d)
+        fab = lambda friccion=True, d=d: controlador(d, friccion)
+        f3, _ = E3(fab); f5, _ = E5(fab)
+        filas.append(dict(M=M, wB=wB, gamma=d["gamma"], RS=nom["RS"], NP=nom["NP"], RP=nom["RP"],
+                          ts_E3="%.2f / %.2f" % (f3[0]["ts"], f3[1]["ts"]), dev_carga_E5=f5[4]["dev_max"]))
+    pd.DataFrame(filas).to_csv(R("tab_barrido_hinf.csv"), index=False, float_format="%.3f")
+
+
 # ============================================================ 8. robustez
 def robustez():
     log("8. Robustez")
@@ -441,7 +457,8 @@ if __name__ == "__main__":
     rehacer = "--rehacer" in sys.argv
     n_mc = 40 if "--rapido" in sys.argv else 200
     modelado(); incertidumbre(); disenos(rehacer); muestreo(); rl()
-    df = escenarios(); montecarlo(n_mc); robustez(); preguntas(); animacion()
+    barrido_hinf(); df = escenarios(); montecarlo(n_mc); robustez(); preguntas(); animacion()
+    import tablas_latex; tablas_latex.main()
     with open(R("resumen.json"), "w", encoding="utf-8") as f:
         json.dump(RESUMEN, f, indent=2, ensure_ascii=False, default=str)
     log("Listo en %.1f min" % ((time.time() - t0) / 60))
