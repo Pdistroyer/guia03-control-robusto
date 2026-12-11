@@ -1,5 +1,7 @@
 # Guía N.º 03 — Control robusto H∞ y LPV / aprendizaje de un servomotor D.C.
 
+Repositorio: https://github.com/Pdistroyer/guia03-control-robusto
+
 Laboratorio de Sistemas de Control Avanzado (UNSA, 2026-B). Grupo de 4 integrantes:
 PID + H∞ + LPV + aprendizaje por refuerzo (bonificación por implementar ambos).
 
