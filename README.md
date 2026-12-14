@@ -2,8 +2,8 @@
 
 Repositorio: https://github.com/Pdistroyer/guia03-control-robusto
 
-Laboratorio de Sistemas de Control Avanzado (UNSA, 2026-B). Grupo de 4 integrantes:
-PID + H∞ + LPV + aprendizaje por refuerzo (bonificación por implementar ambos).
+Laboratorio de Sistemas de Control Avanzado (UNSA, 2026-B). Grupo de 5 integrantes:
+PID + H∞ + LPV + aprendizaje por refuerzo (alcance obligatorio para 5 o 6 integrantes).
 
 ## Instalación
 ```
